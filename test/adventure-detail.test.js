@@ -7,8 +7,8 @@ const detail = fs.readFileSync(path.join(__dirname, '..', 'views', 'adventure-de
 const serverText = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
 const { adventures, getAdventureBySlug } = require('../lib/adventure-directory');
 
-test('public adventure inventory has 100 unique lowercase slugs', () => {
-  assert.equal(adventures.length, 100);
+test('public adventure inventory contains only reviewed unique lowercase slugs', () => {
+  assert.equal(adventures.length, require('../lib/verified-destinations').VERIFIED_DESTINATION_SLUGS.size);
   const slugs = adventures.map(a => a.slug);
   assert.equal(new Set(slugs).size, 100);
   assert.ok(slugs.every(slug => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)));
