@@ -16,7 +16,7 @@ test('social growth only supports approved platforms', () => {
 
 test('tracked URLs preserve destination and add first-party attribution', () => {
   const social = load();
-  const url = social.trackedUrl('https://ozartkroost.onrender.com/guides/ozarks-waterfalls', 'x', 'fall-2026');
+  const url = social.trackedUrl('https://ozarkroost.onrender.com/guides/ozarks-waterfalls', 'x', 'fall-2026');
   const parsed = new URL(url);
   assert.equal(parsed.searchParams.get('utm_source'), 'x');
   assert.equal(parsed.searchParams.get('utm_medium'), 'social');
