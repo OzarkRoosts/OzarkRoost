@@ -16,7 +16,7 @@
 - Exact paid listing tiers are $49, $99, and $149.
 - Do not automate spam or bypass submission/community rules.
 - Do not fabricate traffic, revenue, or conversion metrics.
-- Use the existing production URL `https://ozartkroost.onrender.com` for campaign examples.
+- Use the existing production URL `https://ozarkroost.onrender.com` for campaign examples.
 
 ### Task 1: Add the verified opportunity dataset
 
@@ -63,7 +63,7 @@ Load `free-ad-opportunities.json`, render cards, provide `Open Submission` links
 
 - [ ] **Step 4: Add copy-ready distribution assets**
 
-Provide a concise directory description and a UTM example using `https://ozartkroost.onrender.com/?utm_source=<placement>&utm_medium=referral&utm_campaign=free_distribution`.
+Provide a concise directory description and a UTM example using `https://ozarkroost.onrender.com/?utm_source=<placement>&utm_medium=referral&utm_campaign=free_distribution`.
 
 - [ ] **Step 5: Add responsible-use notice**
 

@@ -25,4 +25,4 @@ User-agent: Amazonbot
 Allow: /
 
 # Public discovery resources
-Sitemap: https://ozartkroost.onrender.com/sitemap.xml
+Sitemap: https://ozarkroost.onrender.com/sitemap.xml

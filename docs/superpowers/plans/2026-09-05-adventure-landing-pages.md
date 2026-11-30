@@ -262,7 +262,7 @@ Use the repository's workflow-run API and confirm the `node-tests` job has `stat
 
 - [ ] **Step 3: Verify the live Render deployment**
 
-Check `https://ozartkroost.onrender.com/adventures`, one representative detail page such as `/adventures/buffalo-national-river`, and `/sitemap.xml`. Confirm the detail page returns 200, the invalid slug returns 404, and the sitemap contains all 100 detail URLs.
+Check `https://ozarkroost.onrender.com/adventures`, one representative detail page such as `/adventures/buffalo-national-river`, and `/sitemap.xml`. Confirm the detail page returns 200, the invalid slug returns 404, and the sitemap contains all 100 detail URLs.
 
 - [ ] **Step 4: If verification fails, stop and debug before claiming completion**
 

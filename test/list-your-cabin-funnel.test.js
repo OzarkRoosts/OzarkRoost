@@ -32,7 +32,7 @@ test('founding claim is a real free listing path and paid tiers remain available
   assert.match(route, /paymentStatus:\s*isFounding \? 'free' : 'unpaid'/);
   assert.match(db, /paymentStatus/);
   assert.match(db, /payment_status.*\$[0-9]+/);
-  assert.match(view, /Starter — \$49\/month/);
-  assert.match(view, /Featured — \$99\/month/);
-  assert.match(view, /Dominant — \$149\/month/);
+  assert.match(view, /Starter — \$99\/month/);
+  assert.match(view, /Featured — \$149\/month/);
+  assert.match(view, /Dominant — \$199\/month/);
 });

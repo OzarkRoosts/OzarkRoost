@@ -21,7 +21,7 @@ const errorTracker = require('./middleware/error-tracker');
 const { globalObservability } = require('./lib/agent-observability');
 
 function startAffiliateExecutor() {
-  if (process.env.AFFILIATE_APPLICATION_EXECUTION === 'false') return;
+  if (process.env.VERCEL || process.env.AFFILIATE_APPLICATION_EXECUTION === 'false') return;
   try { require('./lib/affiliate-application-executor').start(); }
   catch (err) { console.warn('[startup] affiliate-executor failed soft-start:', err.message); }
 }
@@ -38,29 +38,34 @@ if (!process.env.SITE_URL && process.env.RENDER_EXTERNAL_URL) process.env.SITE_U
 function softRequire(modulePath) { try { return require(modulePath); } catch (err) { console.warn(`[startup] optional module missing: ${modulePath} (${err.message})`); return null; } }
 function softStart(label, fn) { try { fn(); } catch (err) { console.warn(`[startup] ${label} failed soft-start:`, err.message); } }
 
-async function startServer() {
-  try {
-    const { runAllMigrations } = require('./migrate-runner');
-    const migrationResult = await runAllMigrations();
-    if (migrationResult?.applied?.length) console.log(`[startup] migrations applied: ${migrationResult.applied.join(', ')}`);
-  } catch (err) {
-    console.error('[startup] migration unavailable; continuing in degraded mode:', err.message);
-  }
+function startServer() {
+  const migrationReady = (async () => {
+    try {
+      const { runAllMigrations } = require('./migrate-runner');
+      const migrationResult = await runAllMigrations();
+      if (migrationResult?.applied?.length) console.log(`[startup] migrations applied: ${migrationResult.applied.join(', ')}`);
+    } catch (err) {
+      console.error('[startup] migration unavailable; continuing in degraded mode:', err.message);
+    }
+  })();
 
   errorTracker.installProcessHooks();
-  const siteHealth = softRequire('./lib/site-health-agent'); softStart('site-health', () => siteHealth?.start?.());
-  const affiliateOps = softRequire('./lib/affiliate-ops-agent'); softStart('affiliate-ops', () => affiliateOps?.start?.());
-  const affiliateAI = softRequire('./lib/affiliate-ai-engine'); softStart('affiliate-ai', () => { if (affiliateAI && (process.env.NODE_ENV === 'production' || process.env.AFFILIATE_AI_ENABLED === 'true')) affiliateAI.startMonitoring(); });
-  softStart('autonomous-sales', () => { if (process.env.AUTONOMOUS_MODE === 'true') { const autonomous = softRequire('./lib/autonomous-sales'); if (autonomous?.startAutonomous) { autonomous.startAutonomous(); console.log('[Autonomous] SALES ENGINE ACTIVATED'); } } });
-  softStart('opsbot', () => { const opsbot = softRequire('./lib/opsbot'); if (opsbot?.startOpsBot) opsbot.startOpsBot(); else if (opsbot?.start) opsbot.start(); });
-  softStart('super-agent', () => { if (process.env.SUPERAGENT_ENABLED !== 'false' && (process.env.NODE_ENV === 'production' || process.env.SUPERAGENT_ENABLED === 'true')) { const superagent = softRequire('./lib/super-agent'); superagent?.start?.(); console.log('[SuperAgent] facade armed.'); } });
-  softStart('owner-operator', () => { if (process.env.OWNER_AGENT_ENABLED !== 'false' && (process.env.NODE_ENV === 'production' || process.env.OWNER_AGENT_ENABLED === 'true')) { const ownerAgent = softRequire('./lib/owner-operator-agent'); ownerAgent?.start?.(); console.log('[OwnerOperator] local-first executive agent armed.'); } });
-  softStart('marketing', () => { if (process.env.MARKETING_ENABLED === 'true') { const marketing = softRequire('./lib/marketing-engine'); if (marketing?.startMarketingEngine) marketing.startMarketingEngine(); else marketing?.start?.(); console.log('[Marketing] engine armed.'); } });
-  softStart('social-growth', () => { const social = softRequire('./lib/social-growth-agent'); if (social?.start) social.start(); console.log('[SocialGrowth] agent initialized.'); });
-  softStart('partner-agent', () => { if (process.env.PARTNER_AGENT_ENABLED === 'true') { const partnerAgent = softRequire('./lib/partner-agent-runtime'); partnerAgent?.startPartnerAgent?.(); } });
+  if (!process.env.VERCEL) {
+    const siteHealth = softRequire('./lib/site-health-agent'); softStart('site-health', () => siteHealth?.start?.());
+    const affiliateOps = softRequire('./lib/affiliate-ops-agent'); softStart('affiliate-ops', () => affiliateOps?.start?.());
+    const affiliateAI = softRequire('./lib/affiliate-ai-engine'); softStart('affiliate-ai', () => { if (affiliateAI && (process.env.NODE_ENV === 'production' || process.env.AFFILIATE_AI_ENABLED === 'true')) affiliateAI.startMonitoring(); });
+    softStart('autonomous-sales', () => { if (process.env.AUTONOMOUS_MODE === 'true') { const autonomous = softRequire('./lib/autonomous-sales'); if (autonomous?.startAutonomous) { autonomous.startAutonomous(); console.log('[Autonomous] SALES ENGINE ACTIVATED'); } } });
+    softStart('opsbot', () => { const opsbot = softRequire('./lib/opsbot'); if (opsbot?.startOpsBot) opsbot.startOpsBot(); else if (opsbot?.start) opsbot.start(); });
+    softStart('super-agent', () => { if (process.env.SUPERAGENT_ENABLED !== 'false' && (process.env.NODE_ENV === 'production' || process.env.SUPERAGENT_ENABLED === 'true')) { const superagent = softRequire('./lib/super-agent'); superagent?.start?.(); console.log('[SuperAgent] facade armed.'); } });
+    softStart('owner-operator', () => { if (process.env.OWNER_AGENT_ENABLED !== 'false' && (process.env.NODE_ENV === 'production' || process.env.OWNER_AGENT_ENABLED === 'true')) { const ownerAgent = softRequire('./lib/owner-operator-agent'); ownerAgent?.start?.(); console.log('[OwnerOperator] local-first executive agent armed.'); } });
+    softStart('marketing', () => { if (process.env.MARKETING_ENABLED === 'true') { const marketing = softRequire('./lib/marketing-engine'); if (marketing?.startMarketingEngine) marketing.startMarketingEngine(); else marketing?.start?.(); console.log('[Marketing] engine armed.'); } });
+    softStart('social-growth', () => { const social = softRequire('./lib/social-growth-agent'); if (social?.start) social.start(); console.log('[SocialGrowth] agent initialized.'); });
+    softStart('partner-agent', () => { if (process.env.PARTNER_AGENT_ENABLED === 'true') { const partnerAgent = softRequire('./lib/partner-agent-runtime'); partnerAgent?.startPartnerAgent?.(); } });
+  }
 
   const app = express();
   const port = process.env.PORT || 3000;
+  app.use((_req, _res, next) => migrationReady.then(() => next()).catch(next));
   app.set('trust proxy', 1);
   app.use('/webhooks/stripe', require('./routes/stripe-webhook'));
   app.use(errorTracker.requestTracker()); app.use(applySecurityHeaders);
@@ -113,6 +118,12 @@ async function startServer() {
   app.use('/api/social-growth', apiLimiter, require('./routes/social-growth'));
   app.get('/faq', (_req, res) => res.render('faq'));
   app.use(errorTracker.errorHandler());
-  app.listen(port, () => console.log(`Server running on port ${port}`));
+  return app;
 }
-startServer().catch(err => { console.error('[startup] server failed:', err); process.exit(1); });
+
+const app = startServer();
+if (process.env.VERCEL) {
+  module.exports = app;
+} else {
+  app.listen(process.env.PORT || 3000, () => console.log(`Server running on port ${process.env.PORT || 3000}`));
+}

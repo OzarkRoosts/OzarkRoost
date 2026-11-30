@@ -30,7 +30,7 @@ Use one primary CTA per post:
 - Find a stay → listings
 - List a property → /list-your-cabin
 
-All campaign links should use the canonical `https://ozarkroost-jibz.onrender.com` host.
+All campaign links should use the canonical `https://ozarkroost.onrender.com` host.
 
 ## 30-day traffic sprint
 

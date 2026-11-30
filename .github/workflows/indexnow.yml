@@ -31,5 +31,5 @@ jobs:
         run: npm ci
       - name: Submit sitemap URLs to IndexNow
         env:
-          SITE_URL: https://ozartkroost.onrender.com
+          SITE_URL: https://ozarkroost.onrender.com
         run: node scripts/indexnow-submit.js

@@ -25,13 +25,13 @@ test('free opportunity dataset is valid and complete', () => {
 
 test('paid listing offer contains exactly $99, $149, and $199', () => {
   const html = fs.readFileSync(hubPath, 'utf8');
-  const prices = [...html.matchAll(/\$(49|99|149)\b/g)].map(m => Number(m[1]));
-  assert.deepEqual([...new Set(prices)].sort((a, b) => a - b), [49, 99, 149]);
+  const prices = [...html.matchAll(/\$(99|149|199)\b/g)].map(m => Number(m[1]));
+  assert.deepEqual([...new Set(prices)].sort((a, b) => a - b), [99, 149, 199]);
 });
 
 test('hub contains production tracking convention and responsible-submission guardrail', () => {
   const html = fs.readFileSync(hubPath, 'utf8');
-  assert.match(html, /https:\/\/ozartkroost\.onrender\.com/);
+  assert.match(html, /https:\/\/ozarkroost\.onrender\.com/);
   assert.match(html, /utm_medium=referral/);
   assert.match(html, /No duplicate spam, fake reviews, mass form abuse/);
 });
