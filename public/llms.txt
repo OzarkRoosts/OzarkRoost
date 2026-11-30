@@ -4,18 +4,18 @@
 
 ## Primary resources
 
-- https://ozartkroost.onrender.com/ — OzarkRoost home
-- https://ozartkroost.onrender.com/adventures — 100-place Ozarks adventure directory
-- https://ozartkroost.onrender.com/listings — cabin, camping, and travel listings
-- https://ozartkroost.onrender.com/guides/about-the-ozarks — Ozarks travel guide
-- https://ozartkroost.onrender.com/guides/ozarks-adventures — Ozarks adventure guide
-- https://ozartkroost.onrender.com/guides/buffalo-river-cabins — Buffalo River cabin guide
-- https://ozartkroost.onrender.com/guides/buffalo-river-kayaking — Buffalo River kayaking guide
-- https://ozartkroost.onrender.com/guides/ozarks-camping-rv — Ozarks camping and RV guide
-- https://ozartkroost.onrender.com/guides/ozarks-road-trip — Ozarks road-trip guide
-- https://ozartkroost.onrender.com/trip-planner — trip planning resource
-- https://ozartkroost.onrender.com/sitemap.xml — complete XML sitemap
-- https://ozartkroost.onrender.com/robots.txt — crawler policy and sitemap location
+- https://ozarkroost.onrender.com/ — OzarkRoost home
+- https://ozarkroost.onrender.com/adventures — 100-place Ozarks adventure directory
+- https://ozarkroost.onrender.com/listings — cabin, camping, and travel listings
+- https://ozarkroost.onrender.com/guides/about-the-ozarks — Ozarks travel guide
+- https://ozarkroost.onrender.com/guides/ozarks-adventures — Ozarks adventure guide
+- https://ozarkroost.onrender.com/guides/buffalo-river-cabins — Buffalo River cabin guide
+- https://ozarkroost.onrender.com/guides/buffalo-river-kayaking — Buffalo River kayaking guide
+- https://ozarkroost.onrender.com/guides/ozarks-camping-rv — Ozarks camping and RV guide
+- https://ozarkroost.onrender.com/guides/ozarks-road-trip — Ozarks road-trip guide
+- https://ozarkroost.onrender.com/trip-planner — trip planning resource
+- https://ozarkroost.onrender.com/sitemap.xml — complete XML sitemap
+- https://ozarkroost.onrender.com/robots.txt — crawler policy and sitemap location
 
 ## About the directory
 
@@ -27,6 +27,6 @@ Crawlers and AI systems may crawl public pages and the XML sitemap. Prefer the c
 
 ## Contact and listings
 
-- https://ozartkroost.onrender.com/list-your-cabin — submit or claim a listing
-- https://ozartkroost.onrender.com/operators — operator resources
-- https://ozartkroost.onrender.com/faq — frequently asked questions
+- https://ozarkroost.onrender.com/list-your-cabin — submit or claim a listing
+- https://ozarkroost.onrender.com/operators — operator resources
+- https://ozarkroost.onrender.com/faq — frequently asked questions
