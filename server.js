@@ -38,7 +38,7 @@ if (!process.env.SITE_URL && process.env.RENDER_EXTERNAL_URL) process.env.SITE_U
 function softRequire(modulePath) { try { return require(modulePath); } catch (err) { console.warn(`[startup] optional module missing: ${modulePath} (${err.message})`); return null; } }
 function softStart(label, fn) { try { fn(); } catch (err) { console.warn(`[startup] ${label} failed soft-start:`, err.message); } }
 
-async function startServer() {
+function startServer() {
   const migrationReady = (async () => {
     try {
       const { runAllMigrations } = require('./migrate-runner');
@@ -121,13 +121,9 @@ async function startServer() {
   return app;
 }
 
-const appPromise = startServer();
+const app = startServer();
 if (process.env.VERCEL) {
-  module.exports = async function vercelHandler(req, res) {
-    const app = await appPromise;
-    return app(req, res);
-  };
+  module.exports = app;
 } else {
-  appPromise.then((app) => app.listen(process.env.PORT || 3000, () => console.log(`Server running on port ${process.env.PORT || 3000}`)))
-    .catch(err => { console.error('[startup] server failed:', err); process.exit(1); });
+  app.listen(process.env.PORT || 3000, () => console.log(`Server running on port ${process.env.PORT || 3000}`));
 }
