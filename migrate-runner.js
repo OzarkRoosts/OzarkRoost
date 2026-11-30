@@ -9,7 +9,10 @@ const pool = require('./db/index');
 
 async function runAllMigrations() {
   const client = await pool.connect();
+  let migrationLockAcquired = false;
   try {
+    await client.query("SELECT pg_advisory_lock(hashtext('ozarkroost:migrations'))");
+    migrationLockAcquired = true;
     await client.query(`
       CREATE TABLE IF NOT EXISTS _migrations (
         id SERIAL PRIMARY KEY,
@@ -75,6 +78,9 @@ async function runAllMigrations() {
 
     return { applied: newly };
   } finally {
+    if (migrationLockAcquired) {
+      await client.query("SELECT pg_advisory_unlock(hashtext('ozarkroost:migrations'))").catch(() => {});
+    }
     client.release();
   }
 }
