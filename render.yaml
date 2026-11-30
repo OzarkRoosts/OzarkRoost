@@ -6,7 +6,7 @@ services:
     name: ozarkroost
     plan: free
     region: ohio
-    branch: rebuild/neon-render
+    branch: main
     buildCommand: npm ci
     startCommand: node start.js
     healthCheckPath: /health
