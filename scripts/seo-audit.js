@@ -3,7 +3,7 @@
  * Lightweight SEO/crawl audit for OzarkRoost.
  * Uses only Node 20+ built-in fetch; no credentials and no crawling of external domains.
  */
-const SITE_URL = (process.env.SITE_URL || 'https://ozarkroost-jibz.onrender.com').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://ozarkroost.onrender.com').replace(/\/$/, '');
 const MAX_PAGES = Math.min(Number(process.env.CRAWL_MAX_PAGES || 100), 250);
 
 function textBetween(html, tag, attr = '') {
