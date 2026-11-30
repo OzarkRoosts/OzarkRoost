@@ -36,7 +36,7 @@ The first dataset will focus on currently verifiable opportunities across Arkans
 
 ## Measurement
 Use a consistent outbound convention in copy and links:
-`https://ozartkroost.onrender.com/?utm_source=<placement>&utm_medium=referral&utm_campaign=free_distribution`
+`https://ozarkroost.onrender.com/?utm_source=<placement>&utm_medium=referral&utm_campaign=free_distribution`
 
 The hub must not fabricate traffic or conversion numbers. It records submission progress locally and points to the existing production site.
 
