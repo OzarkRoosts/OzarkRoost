@@ -1,7 +1,7 @@
 const https = require('https');
 const { getCrawlableUrls } = require('../lib/site-inventory');
 
-const SITE_URL = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://ozartkroost.onrender.com').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://ozarkroost.onrender.com').replace(/\/$/, '');
 const KEY = '9f4c7a2d1e6b8c5f';
 const KEY_LOCATION = `${SITE_URL}/ozarkroost-indexnow-9f4c7a2d1e6b8c5f.txt`;
 
