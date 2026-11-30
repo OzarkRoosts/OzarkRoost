@@ -49,7 +49,7 @@ If you're interested, I'll send the one-page options and get your listing set up
 
 Thanks,
 OzarkRoost
-https://ozartkroost.onrender.com
+https://ozarkroost.onrender.com
 
 ## Follow-up sequence
 
